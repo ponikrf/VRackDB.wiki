@@ -1,7 +1,7 @@
 
 # Contents
 
- - [Introduction](/Home/Introduction)
+ - [Introduction](/Introduction)
  - [Guide](/Home/Guide)
  - [How It Works](/Home/How-It-Works)
 
