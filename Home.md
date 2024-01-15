@@ -2,11 +2,11 @@
 # Contents
 
  - [Introduction](./Introduction)
- - [Guide](/Home/Guide)
- - [How It Works](/Home/How-It-Works)
+ - [Guide](./Guide)
+ - [How It Works](./How-It-Works)
 
 # Содержание
 
- - [Введение](/Home-[RU]/Введение)
- - [Гайд](/Home-[RU]/Гайд)
+ - [Введение](./Введение)
+ - [Гайд](./Гайд)
  - [Как это работает](/Как-это-работает)
