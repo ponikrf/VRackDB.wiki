@@ -337,70 +337,32 @@ The following types are supported:
 
 ### Working with layer time
 
-If you are using a database to cache data, you may run into the problem of getting data with a relative period. Let's say you took old data and wrote it to the database. How do you know the beginning and end of the graph?
+If you are using a database to cache data, you may run into the problem of getting data in a relative period. Let's say you took old data and wrote it to the database. How do you know the beginning and end of the graph?
 
-It is actually better to calculate the beginning and end of the graph before writing to the database, or while writing. The peculiarity of the layer is that it has no idea where the beginning and end of the graph is. Although if the data in the chart is sequential, the layer knows where the end of the chart is.
-
-So what should we do about the beginning of the graph?
-
-In any case, we need to save the first time index.
+Since version 2.3.0 it is now possible to get the estimated start and end of the chart:
 
 ```ts
-let start = firstValue.time
-DB.write('test.metric',firstValue.value, firstValue.time)
+if ( DB.Collector.has(test.metric)){
+    const startedAt = DB.Collector.start('test.metric')
+    const endedAt = DB.Collector.end('test.metric')
+}
 ``` 
 
-Now if you specify `start` as the start of time when querying from the database, you may get part of the chart start empty. This can happen because the data does not fit even in the largest layer of the chart. 
-
-To fix this problem, you can check the beginning of the chart.
+Also, a special method has been added to get the entire graph:
 
 ```ts
-const layers = DB.Collector.layers('test.metric')
-const fLayer = layers[0].layer // first layer
-const lLayer = layers[layers.length - 1].layer // last layer
-if (start < fLayer.startTime) start = fLayer.startTime
-DB.readCustomRange('test.metric', start, lLayer.endTime, 600)
+// metric.id & points count
+const result = DB.readAll('test.metric', 300)
 ``` 
 
-Now `start` is always the beginning of the graph, beyond which there is no point in looking. The end of the graph is determined by the end of the most accurate layer.
+With this method you can easily build an "infinite" graph. 
 
-Let's consider another example - an "infinite" chart.
-
-In some situations it may be necessary to build an "infinite" chart. Such a chart collects for example 600 points, after which only modification of data inside the chart takes place. Data set into such a chart as if constantly compresses it, and the chart does not shift in time.
+In some situations it may be necessary to build an "infinite" graph. Such a graph collects for example 600 points, after which only modification of data inside the graph takes place. The data set in such a graph as if constantly compresses it, and the graph does not shift in time.
 
 High accuracy is important only for the first set of values, then you can use a layer with lower accuracy. For example, we get data every second, let's add a layer `1s:10m`, it will occupy about 8KB of memory and hold our 600 points. Next, we need to add a layer that would take the brunt of the storage over time. While we have added a layer to store only 10 minutes, let's add a layer for 3 hours with the same number of points `18s:3h`. Then we can add less and less precise layers, for example `2m:1d`, `1h:1mon`.
 
+
 Of course, the graph will not be infinite and still in a month it will start to shift, but usually such amount of time is not required to collect time data of an infinite graph.
-
-Now let's deal with the request for obtaining an infinite graph. First, we need to save the time of the very first metric.
-
-```ts
-const start = Interval.now()
-DB.write('test.metric',2.24, start)
-// ...
-```
-
-Then we can already query the data with a static value of the number of points.
-
-```ts
-const end = Interval.now()
-DB.readCustomRange('test.metric', start, end, 600)
-```
-
-This solution will work as long as the difference between start and end does not exceed the length of the largest possible layer (in this case, a month). Of course, the probability that this will happen is very small, but it is there and if nothing is done, the chart will start to shrink with "empty" values from the beginning to the center.
-
-To get rid of this problem, we can take the first layer (it will be the longest) and each time check the start with the start time of this layer.
-
-```ts
-const layers = DB.Collector.layers('test.metric')
-const fLayer = layers[0].layer
-// ...
-// Each time before receiving the data
-if (start < fLayer.startTime) start = fLayer.startTime
-``` 
-
-The solution for both problems is similar and practically show how one can use the layers' time to solve their problems.
-
 
 Alerting
 -------------------
