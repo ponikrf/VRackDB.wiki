@@ -1,12 +1,8 @@
 
 # Contents
 
- - [Introduction](./EN‐DOC‐V2.3)
- - [Guide](./Guide)
- - [How It Works](./How-It-Works)
+ - [English Documentation for version 2.3](./EN‐DOC‐V2.3)
 
 # Содержание
 
- - [Введение](./Введение)
- - [Гайд](./Гайд)
- - [Как это работает](./Как-это-работает)
+ - [Russian Documentation for version 2.3](./RU‐DOC‐V2.3)
