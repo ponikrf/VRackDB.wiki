@@ -1,8 +1,8 @@
 
 # Contents
 
+ - [Documentation for version 3.0](./EN‐DOC‐V3.0)
  - [Documentation for version 2.3](./EN‐DOC‐V2.3)
- - [Documentation for version 2.3](./EN‐DOC‐V3.0)
 
 # Содержание
 
