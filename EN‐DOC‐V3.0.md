@@ -330,8 +330,8 @@ You can use the query method with an arbitrary period time.
 ```ts
 const { SingleDB, Interval } = require('vrack-db')
 // ...
-// Interval.now() Возвращает время в секундах
-const start = Interval.now() - 1000 // начало = сейчас - 1000 секунд
+// Interval.now() return time in second
+const start = Interval.now() - 1000 //start = now - 1000 second
 const end = Interval.now()
 SDB.readCustomRange("test.metric.1", start, end, '15m', 'avg')
 ```
