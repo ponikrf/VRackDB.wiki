@@ -382,7 +382,7 @@ You can use the `MetricResult` class to apply the aggregation function to the re
 
 ```ts
 const data = SDB.read('test.metric.1', 'now-6h:now', '15m','avg')
-const dataMax = MetricResult.aggregate(data, 'max') // Retyrb number or null
+const dataMax = MetricResult.aggregate(data, 'max') // return number or null
 ```
 
 SchemeDB
